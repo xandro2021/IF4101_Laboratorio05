@@ -1,0 +1,48 @@
+#+title: Readme
+
+* Crear base de datos y corregir cadena de conexion
+Usar las credenciales correspondientes para tu equipo
+#+begin_src python
+# proyecto/settings.py
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'aulas_django',
+        'USER': 'root',
+        'PASSWORD': 'root',
+        'HOST': '127.0.0.1',
+        'PORT': '3306',
+    }
+}
+#+end_src
+
+* Instalacion
+** Crear entorno virtual .venv
+#+begin_src bash
+python -m venv .venv
+#+end_src
+** Activarlo
+*** Windows
+#+begin_src bash
+.venv\Scripts\Activate.ps1
+#+end_src
+*** Linux
+#+begin_src bash
+source .venv/bin/activate
+#+end_src
+** Instalar dependencias
+#+begin_src bash
+pip install -r requirements.txt
+#+end_src
+** Ejecutar Migraciones
+#+begin_src bash
+python manage.py migrate
+#+end_src
+** Crear un administrador
+#+begin_src bash
+python manage.py createsuperuser
+#+end_src
+* Ejecucion
+#+begin_src bash
+python manage.py runserver
+#+end_src

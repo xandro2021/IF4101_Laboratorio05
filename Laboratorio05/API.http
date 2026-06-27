@@ -1,0 +1,199 @@
+@host=http://127.0.0.1:8000
+@token=76cdf1f313a38e2a74d69aaf1fedfe1a8b78410c
+
+
+### Auth
+
+POST {{host}}/api-token-auth/
+Content-Type: application/json
+
+{
+    "username":"xandro",
+    "password":"1234"
+}
+
+
+### Aulas
+
+### Listar aulas
+
+GET {{host}}/api/aulas/
+Authorization: Token {{token}}
+
+
+###
+
+### Obtener aula 1
+
+GET {{host}}/api/aulas/1/
+Authorization: Token {{token}}
+
+
+###
+
+### Crear aula
+
+POST {{host}}/api/aulas/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "codigo":"IF101",
+    "nombre":"Laboratorio 1",
+    "capacidad":40,
+    "ubicacion":"Edificio A",
+    "disponible":true
+}
+
+###
+
+### Actualizar aula con PUT
+
+PUT {{host}}/api/aulas/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "codigo":"IF101",
+    "nombre":"Laboratorio Redes",
+    "capacidad":45,
+    "ubicacion":"Edificio B",
+    "disponible":false
+}
+
+###
+
+### Actualizar parcialmente el aula
+
+PATCH {{host}}/api/aulas/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "capacidad":50
+}
+
+###
+
+### Eliminar
+
+DELETE {{host}}/api/aulas/1/
+Authorization: Token {{token}}
+
+
+
+### PROFESORES
+
+### listar
+
+GET {{host}}/api/profesores/
+Authorization: Token {{token}}
+
+### crear
+
+POST {{host}}/api/profesores/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "cedula":"1-1111-1111",
+    "nombre":"Juan Pérez",
+    "correo":"juan@ucr.ac.cr",
+    "telefono":"88888888",
+    "especialidad":"Bases de Datos",
+    "activo":true
+}
+
+### conseguir un profe
+
+GET {{host}}/api/profesores/1/
+Authorization: Token {{token}}
+
+### actualizar un profe
+
+PUT {{host}}/api/profesores/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "cedula":"1-1111-1111",
+    "nombre":"Juan Carlos Pérez",
+    "correo":"juan@ucr.ac.cr",
+    "telefono":"88887777",
+    "especialidad":"Redes",
+    "activo":true
+}
+
+### actualizar parcialmente el profe
+
+PATCH {{host}}/api/profesores/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "activo":false
+}
+
+### eliminar al profe
+
+DELETE {{host}}/api/profesores/1/
+Authorization: Token {{token}}
+
+
+
+### ASIGNACIONES
+
+### listar
+
+GET {{host}}/api/asignaciones/
+Authorization: Token {{token}}
+
+### crear
+
+POST {{host}}/api/asignaciones/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "profesor":2,
+    "aula":2,
+    "curso":"Lenguajes de Programación",
+    "dia":"Lunes",
+    "hora_inicio":"08:00:00",
+    "hora_fin":"10:00:00"
+}
+
+### buscar
+
+GET {{host}}/api/asignaciones/1/
+Authorization: Token {{token}}
+
+### actualizar completa
+
+PUT {{host}}/api/asignaciones/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "profesor":2,
+    "aula":2,
+    "curso":"Programación Web",
+    "dia":"Martes",
+    "hora_inicio":"09:00:00",
+    "hora_fin":"11:00:00"
+}
+
+### actualizar parcial
+
+PATCH {{host}}/api/asignaciones/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+    "dia":"Viernes"
+}
+
+### eliminar
+
+DELETE {{host}}/api/asignaciones/1/
+Authorization: Token {{token}}

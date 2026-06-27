@@ -1,0 +1,16 @@
+#+title: Laboratorio05FrontEnd
+
+* Instalacion
+** PNPM - Seguro
+#+begin_src bash
+pnpm install
+pnpm dev
+#+end_src
+** NPM - Vulnerable a paquetes Javascript que se hayan visto comprometidos
+#+begin_src bash
+npm install
+npm run dev
+#+end_src
+
+* Referencia de vulnerabilidades de NPM y por qué se recomienda PNPM
+https://youtu.be/NlatSFe_k1c?t=421
